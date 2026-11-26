@@ -1,0 +1,20 @@
+{
+  "genres": [
+    "blues",
+    "classical",
+    "country",
+    "disco",
+    "hiphop",
+    "jazz",
+    "metal",
+    "pop",
+    "reggae",
+    "rock"
+  ],
+  "sr": 22050,
+  "n_fft": 2048,
+  "hop": 512,
+  "n_mels": 128,
+  "chunk_sec": 3,
+  "scale": "(power_to_db(ref=max) + 80) / 80"
+}

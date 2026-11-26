@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap");
+
+:root { --red: #e60012; --dark: #0a0a0a; --white: #fff; }
+
+.stage {
+  min-height: 100vh; color: var(--white); font-family: "Archivo Black", Impact, sans-serif;
+  background:
+    radial-gradient(circle at 1px 1px, #3a0006 1.5px, transparent 2px) 0 0 / 14px 14px,
+    linear-gradient(135deg, #000 55%, #2a0004 100%);
+  padding: 2rem 1rem 4rem; overflow-x: hidden;
+}
+
+.top { text-align: center; margin-bottom: 2.5rem; }
+.top h1 {
+  font-family: Anton, Impact, sans-serif; font-size: clamp(3rem, 12vw, 7rem);
+  letter-spacing: 2px; transform: skew(-8deg) rotate(-2deg);
+  text-shadow: 6px 6px 0 var(--red); animation: slam 0.5s cubic-bezier(.2,1.6,.4,1);
+}
+.top h1 span { background: var(--red); padding: 0 .15em; margin-right: .1em; }
+.top p { letter-spacing: .5em; color: var(--red); margin-top: .5rem; font-size: .9rem; }
+
+main { max-width: 720px; margin: 0 auto; display: grid; gap: 1.5rem; }
+
+.drop {
+  background: var(--white); color: #000; cursor: pointer; padding: 3px;
+  clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 92%);
+  transform: rotate(-1deg); transition: transform .15s;
+}
+.drop:hover, .drop.hot { transform: rotate(0deg) scale(1.03); }
+.drop-inner {
+  background: var(--red); padding: 2.5rem 1.5rem; text-align: center;
+  clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 92%);
+}
+.drop.hot .drop-inner { background: #000; color: var(--red); }
+.drop h2 { font-family: Anton, Impact, sans-serif; font-size: clamp(1.6rem, 6vw, 2.6rem); word-break: break-all; }
+.drop p { margin-top: .5rem; font-size: .8rem; letter-spacing: .15em; opacity: .85; }
+
+.player { width: 100%; filter: invert(1) hue-rotate(160deg); }
+
+.go {
+  border: none; cursor: pointer; background: var(--white); padding: 4px;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); transform: skew(-6deg);
+  transition: transform .12s;
+}
+.go span {
+  display: block; background: #000; color: var(--white); padding: 1.1rem;
+  font-family: Anton, Impact, sans-serif; font-size: 1.8rem; letter-spacing: .12em;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+}
+.go:hover:not(:disabled) { transform: skew(-6deg) scale(1.04); }
+.go:hover:not(:disabled) span { background: var(--red); }
+.go:disabled { opacity: .35; cursor: not-allowed; }
+
+.error {
+  background: var(--red); padding: .9rem 1.2rem; text-align: center;
+  clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%); animation: shake .4s;
+}
+
+.result { display: grid; gap: 1.5rem; animation: slam .5s cubic-bezier(.2,1.6,.4,1); }
+.verdict {
+  background: var(--red); text-align: center; padding: 2rem 1rem; position: relative;
+  clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 94%); border-left: 10px solid #fff;
+}
+.verdict small { letter-spacing: .4em; color: #000; background: #fff; padding: .2rem .8rem; }
+.verdict h2 {
+  font-family: Anton, Impact, sans-serif; font-size: clamp(3.5rem, 16vw, 8rem);
+  line-height: 1; transform: skew(-8deg); text-shadow: 5px 5px 0 #000;
+}
+.verdict b { font-size: 1.6rem; text-shadow: 3px 3px 0 #000; }
+
+.bars { list-style: none; display: grid; gap: .6rem; }
+.bars li {
+  display: grid; grid-template-columns: 90px 1fr 48px; gap: .8rem; align-items: center;
+  text-transform: uppercase; font-size: .85rem; animation: slide .4s both; animation-delay: var(--d);
+}
+.bars div { height: 16px; background: #1a1a1a; transform: skew(-20deg); }
+.bars i { display: block; height: 100%; background: var(--red); box-shadow: 0 0 10px var(--red); transition: width .6s; }
+.bars em { font-style: normal; text-align: right; }
+
+@keyframes slam { from { transform: scale(2) rotate(6deg); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-40px); opacity: 0; } }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+@media (max-width: 480px) { .bars li { grid-template-columns: 70px 1fr 40px; } }
