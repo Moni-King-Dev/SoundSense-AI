@@ -2,7 +2,6 @@
 
 Upload a song and a CNN tells you the genre. It turns audio into Mel spectrograms, classifies 3-second chunks, and averages the votes into one prediction for the whole track.
 
-![Training curves](docs/figures/training_curves.png)
 
 <!-- TODO: add a screenshot of the web app: docs/figures/app.png -->
 
