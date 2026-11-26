@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import "./App.css";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-const MAX_MB = 50;
+const MAX_MB = 20;   // keep in sync with the backend
 
 export default function App() {
   const [file, setFile] = useState(null);
@@ -31,7 +31,9 @@ export default function App() {
       if (!res.ok) throw new Error(data.detail || "Request failed.");
       setResult(data);
     } catch (e) {
-      setError(e.message === "Failed to fetch" ? "Server unreachable." : e.message);
+      setError(e.message === "Failed to fetch"
+        ? "Server unreachable. It may be waking up, so try again in a minute."
+        : e.message);
     } finally {
       setLoading(false);
     }

@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from audio_processor import load_audio, audio_to_chunks
 from model_loader import get_model, GENRES
 
-MAX_MB = 50
+MAX_MB = int(os.getenv("MAX_MB", "20"))   # change here, or set MAX_MB on Render
 ALLOWED = {".wav", ".mp3"}
 
 app = FastAPI(title="SoundSense AI")
@@ -29,13 +29,18 @@ async def predict(file: UploadFile = File(...)):
     if ext not in ALLOWED:
         raise HTTPException(400, "Upload a .wav or .mp3 file.")
 
-    data = await file.read()
-    if len(data) > MAX_MB * 1024 * 1024:
-        raise HTTPException(413, f"File too large (max {MAX_MB} MB).")
-
+    # Stream to disk 1 MB at a time instead of holding the whole file in RAM
+    size = 0
     with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
-        tmp.write(data)
         path = tmp.name
+        while chunk := await file.read(1024 * 1024):
+            size += len(chunk)
+            if size > MAX_MB * 1024 * 1024:
+                tmp.close()
+                os.remove(path)
+                raise HTTPException(413, f"File too large (max {MAX_MB} MB).")
+            tmp.write(chunk)
+
     try:
         X = audio_to_chunks(load_audio(path))
     except ValueError as e:
