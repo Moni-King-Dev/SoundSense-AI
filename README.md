@@ -2,11 +2,15 @@
 
 Upload a song and a CNN tells you the genre. It turns audio into Mel spectrograms, classifies 3-second chunks, and averages the votes into one prediction for the whole track.
 
+**Live demo:** https://sound-sense-ai.vercel.app
+**API docs:** https://YOUR-RENDER-URL.onrender.com/docs
+**Source:** https://github.com/Moni-King-Dev/SoundSense-AI
 
-<!-- TODO: add a screenshot of the web app: docs/figures/app.png -->
+> The backend runs on a free tier that sleeps after about 15 minutes idle. The first request after a pause can take 30 to 60 seconds while the server wakes up and loads the model.
+
 
 ## Features
-- Upload WAV or MP3 (up to 50 MB), with in-browser playback
+- Upload WAV or MP3 (up to 20 MB), with in-browser playback
 - Predicted genre, confidence, and probabilities for all 10 genres
 - FastAPI backend with input validation, file-size limits and CORS
 - Persona-inspired React UI
@@ -52,6 +56,7 @@ Blues, Classical, Country, Disco, Hip-hop, Jazz, Metal, Pop, Reggae, Rock
 - GTZAN has known issues: duplicate tracks, some mislabels, and no artist labels, so songs by the same artist may appear in both train and test. Real-world accuracy is likely lower than reported.
 - GTZAN is roughly 2000-era audio. Modern, heavily compressed productions and YouTube rips can be misclassified or give low confidence.
 - Ten fixed genres force a choice even for hybrid songs.
+- The free hosting tier sleeps when idle, so the first request can be slow.
 - Dataset licence is "other": this project is for learning and portfolio use, not commercial use.
 
 ## Run locally
@@ -102,10 +107,13 @@ SoundSense-AI/
 Python, TensorFlow/Keras, Librosa, scikit-learn, FastAPI, React, Vite
 
 ## Deployment
-TODO: add live links (backend on Render or Hugging Face Spaces, frontend on Vercel).
+- **Frontend:** [Vercel](https://sound-sense-ai.vercel.app) (root directory `frontend`, env var `VITE_API_URL` points to the backend)
+- **Backend:** [Render](https://YOUR-RENDER-URL.onrender.com) free web service (`tensorflow-cpu`, start command `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`)
+- **Config:** `ALLOWED_ORIGINS` (CORS) and `MAX_MB` (upload limit) are set as environment variables on the backend
 
 ## Future work
 - Cross-dataset test on FMA to measure generalisation
 - Artist-aware splitting
 - Mel spectrogram view in the UI
 - Convert to TFLite for lighter hosting
+- "Waking up the server" message in the UI during cold starts
